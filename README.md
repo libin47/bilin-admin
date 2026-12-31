@@ -78,7 +78,7 @@ bilin-admin/
 1. 准备目录与 Node 环境（`package.json` 要求 Node `^22.18.0 || >=24.12.0`）：
 
 ```bash
-mkdir -p /srv/bilin/admin
+mkdir -p /home/bilin/BilinSpace/bilin-admin
 ```
 
 2. 确认构建环境变量：
@@ -92,7 +92,7 @@ mkdir -p /srv/bilin/admin
 cd bilin-admin
 npm ci
 npm run build
-rsync -av --delete dist/ /srv/bilin/admin/
+rsync -av --delete dist/ /home/bilin/BilinSpace/bilin-admin/
 ```
 
 也可以在构建时显式覆盖：
@@ -108,7 +108,7 @@ npm run build
 
 4. 由宿主机 Caddy 托管 `admin.wind-watcher.cn`：
 
-- 静态根目录 `/srv/bilin/admin`，`try_files {path} /index.html` 回退；
+- 静态根目录 `/home/bilin/BilinSpace/bilin-admin`，`try_files {path} /index.html` 回退；
 - `/api/*` 反代到 `127.0.0.1:5000`；
 - 后端 `.env` 需设置 `ADMIN_ORIGIN=https://admin.wind-watcher.cn`、`CORS_ORIGINS` 包含管理端域名，生产必须 `COOKIE_SECURE=true`。
 

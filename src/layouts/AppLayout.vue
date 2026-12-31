@@ -182,12 +182,8 @@ watchEffect(() => {
 })
 
 watchEffect(() => {
-  const href = siteConfig.value?.site?.icon_url || logoUrl.value
+  const href = siteConfig.value?.site?.icon_url || logoUrl.value || '/favicon.svg'
   let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
-  if (!href) {
-    link?.remove()
-    return
-  }
   if (!link) {
     link = document.createElement('link')
     link.rel = 'icon'
